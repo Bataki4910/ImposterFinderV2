@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Find The Imposter | Study Sprint Premium</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- AUTH SCREEN -->
+
+<section id="authScreen" class="screen active">
+
+<div class="auth-card">
+
+<h1>FIND THE IMPOSTER</h1>
+
+<p class="subtitle">
+Study Sprint Premium Edition
+</p>
+
+<div class="avatarContainer">
+
+<div class="avatar selected" data-avatar="🥷">🥷</div>
+<div class="avatar" data-avatar="🤖">🤖</div>
+<div class="avatar" data-avatar="👻">👻</div>
+<div class="avatar" data-avatar="🦊">🦊</div>
+<div class="avatar" data-avatar="🦁">🦁</div>
+<div class="avatar" data-avatar="🐼">🐼</div>
+
+</div>
+
+<input
+type="text"
+id="playerName"
+placeholder="Enter Username"
+maxlength="20">
+
+<div class="authButtons">
+
+<button id="createRoomBtn" class="primaryBtn">
+HOST NEW GAME
+</button>
+
+<div class="orText">OR</div>
+
+<input
+type="text"
+id="joinCode"
+placeholder="ROOM CODE">
+
+<button id="joinRoomBtn" class="secondaryBtn">
+JOIN ROOM
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LOBBY SCREEN -->
+
+<section id="lobbyScreen" class="screen">
+
+<div class="mainCard">
+
+<div class="topBar">
+
+<h2>
+Room:
+<span id="roomCodeDisplay">
+----
+</span>
+</h2>
+
+<div id="roleBadge">
+PLAYER
+</div>
+
+</div>
+
+<div class="lobbyGrid">
+
+<div class="playersPanel">
+
+<h3>
+Players
+(<span id="playerCount">0</span>)
+</h3>
+
+<div id="playersList"></div>
+
+</div>
+
+<div class="statusPanel">
+
+<h3>Game Status</h3>
+
+<p id="lobbyStatus">
+Waiting for Host...
+</p>
+
+<button
+id="openHostPanelBtn"
+class="primaryBtn hidden">
+
+OPEN HOST PANEL
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOST DASHBOARD -->
+
+<section id="hostScreen" class="screen">
+
+<div class="hostCard">
+
+<h2>HOST CONTROL CENTER</h2>
+
+<div class="hostGrid">
+
+<!-- WORD SETTINGS -->
+
+<div class="panel">
+
+<h3>Words</h3>
+
+<input
+type="text"
+id="mainWordInput"
+placeholder="Main Word">
+
+<input
+type="text"
+id="imposterWordInput"
+placeholder="Imposter Word">
+
+<button id="saveWordsBtn">
+Save Words
+</button>
+
+</div>
+
+<!-- PLAYER MANAGEMENT -->
+
+<div class="panel">
+
+<h3>Player Management</h3>
+
+<div id="hostPlayersList"></div>
+
+</div>
+
+<!-- GAME CONTROLS -->
+
+<div class="panel">
+
+<h3>Game Controls</h3>
+
+<button id="startRoundBtn">
+Start Round
+</button>
+
+<button id="startDiscussionBtn">
+Start Discussion
+</button>
+
+<button id="startVotingBtn">
+Start Voting
+</button>
+
+<button id="endVotingBtn">
+End Voting
+</button>
+
+<button id="nextRoundBtn">
+Next Round
+</button>
+
+</div>
+
+<!-- LEADERBOARD -->
+
+<div class="panel">
+
+<h3>Leaderboard</h3>
+
+<div id="leaderboardList"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GAME SCREEN -->
+
+<section id="gameScreen" class="screen">
+
+<div class="gameCard">
+
+<div class="gameHeader">
+
+<div class="roundBox">
+Round
+<span id="roundDisplay">1</span>
+</div>
+
+<div class="wordBox">
+
+<label>
+YOUR WORD
+</label>
+
+<h2 id="wordDisplay">
+???
+</h2>
+
+</div>
+
+</div>
+
+<div id="playerStatus">
+
+ALIVE
+
+</div>
+
+<!-- CLUE -->
+
+<div id="cluePhase">
+
+<h3>Submit Clue</h3>
+
+<input
+type="text"
+id="clueInput"
+placeholder="Enter Clue">
+
+<button id="submitClueBtn">
+Submit
+</button>
+
+</div>
+
+<!-- DISCUSSION -->
+
+<div id="discussionPhase" class="hidden">
+
+<h3>Discussion Board</h3>
+
+<div id="discussionBoard"></div>
+
+</div>
+
+<!-- VOTING -->
+
+<div id="votingPhase" class="hidden">
+
+<div class="timerArea">
+
+<h2 id="voteTimer">
+60
+</h2>
+
+</div>
+
+<div id="voteOptions"></div>
+
+<button id="skipVoteBtn">
+Skip Vote
+</button>
+
+</div>
+
+<!-- RESULT -->
+
+<div id="resultPhase" class="hidden">
+
+<h2 id="resultTitle">
+Round Result
+</h2>
+
+<div id="resultContent"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- AUDIO -->
+
+<audio id="suspenseAudio" preload="auto"></audio>
+
+<audio id="eliminationAudio" preload="auto"></audio>
+
+<audio id="victoryAudio" preload="auto"></audio>
+
+<!-- LOADER -->
+
+<div id="loader">
+
+<div class="spinner"></div>
+
+<p>
+Connecting To Quantum Servers...
+</p>
+
+</div>
+
+<!-- TOAST -->
+
+<div id="toast"></div>
+
+<!-- SCRIPTS -->
+
+<script type="module" src="firebase-config.js"></script>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
